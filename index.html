@@ -379,6 +379,22 @@
       <div><dt>One output</dt><dd>≈ 22&nbsp;ms</dd><span>of a 200&nbsp;ms cycle</span></div>
       <div><dt>Model</dt><dd>72&nbsp;kB</dd><span>int8</span></div>
     </dl>
+
+    <h3>Example: a walk through a market</h3>
+    <div class="split">
+      <div>
+        <p>A walk of about 27&nbsp;minutes through the aisles of a roofed traditional market, a site that is not in the dataset, recorded by three units on the chest together with the reference. The velocity network and the map filter are replayed on the recording from a given start position; the walkable grid comes from the same map tool.</p>
+        <ul class="facts">
+          <li><b>Dead reckoning drifts away:</b> the heading of the units drifts by 2 to 14&nbsp;°/min, and the median position error is 36 to 236&nbsp;m over the three units.</li>
+          <li><b>With the map filter</b> the median error is 5.7 to 7.8&nbsp;m (median of 16 runs per unit). The figure shows the unit with 7.8&nbsp;m, in the run with the middle error.</li>
+          <li><b>Not an independent test:</b> the filter here is the server version with 2000 particles, and its settings were adjusted on this walk.</li>
+        </ul>
+      </div>
+      <figure class="photos">
+        <img src="assets/img/chestnav_market.png" width="715" height="902" loading="lazy" alt="Floor plan of a market with three trajectories: the reference along the aisles, the map-filter estimate close to it, and dead reckoning leaving the plan">
+        <figcaption class="muted">One unit on the market walk. Black: reference. Red: velocity network with the map filter. Blue: dead reckoning from the same velocity, without the map.</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 

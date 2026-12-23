@@ -167,6 +167,13 @@ unit, without infrastructure in the building and without action of the wearer at
 Cost on the ESP32-S3 (160 MHz): network step 7.6 ms, particle-filter step 5.0 ms, one output about 22 ms of a 200 ms
 cycle, model 72 kB.
 
+<img src="assets/img/chestnav_market.png" alt="Market walk: reference, map-filter estimate and dead reckoning on the floor plan" width="420">
+
+Example: a walk of about 27 minutes through a roofed traditional market that is not in the dataset, replayed from a
+given start position. Dead reckoning has a median error of 36 to 236 m over the three units worn on the walk; with the
+map filter it is 5.7 to 7.8 m (median of 16 runs per unit). This is not an independent test: the filter here is the
+server version with 2000 particles, and its settings were adjusted on this walk.
+
 ## Download
 
 | Version | Content | Status | Link |
