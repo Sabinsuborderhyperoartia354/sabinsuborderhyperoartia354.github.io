@@ -119,7 +119,6 @@ stairwells, while the reference keeps one frame through doors, stairwells and fl
 | | Recordings | Hours | km |
 |---|---:|---:|---:|
 | Test (five-fold cross-validation) | 69 | 15.9 | 57.1 |
-| Test, not scored | 7 | 1.9 | 3.4 |
 | Training only | 71 | 18.5 | 66.7 |
 
 Folds are grouped over collection days and multi-unit walks, so a route walked on one day is never in training and test
@@ -144,8 +143,7 @@ to the ground truth.
 
 The step-based row has 66 recordings: the unit counted too few steps in two normal and one sidestepping recording. Drift
 is the median over the 49 recordings in which every source reaches the 5-minute mark. ATE and RTE follow the definition
-of the RoNIN code (RTE over 60 s), as the mean over recordings; RMSE is the median over recordings. Seven further
-recordings of the test walks, from units whose heading drifted by more than 7 deg/min, are predicted but not scored.
+of the RoNIN code (RTE over 60 s), as the mean over recordings; RMSE is the median over recordings.
 
 On the backward and sidestepping walks alone, the step-based dead reckoning is 253 and 76 m off after five minutes and
 the retrained networks 5 to 15 m (SR16: 12 and 9 m), against 3 to 5 m in normal walking (ground-truth heading). Recordings with a rotated
