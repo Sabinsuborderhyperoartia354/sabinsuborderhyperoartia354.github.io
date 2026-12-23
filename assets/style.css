@@ -215,3 +215,4 @@ footer p { margin: 0; }
 @media (max-width: 640px) { .chain { grid-template-columns: 1fr; } .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .photos.wide { margin: 18px 0 6px; }
 .photos.wide img { background: #fff; }
+.photos video { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1px solid var(--line); background: #000; }

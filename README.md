@@ -159,6 +159,11 @@ the first marked point. Median error at the marked points:
 The map filter is the filter code of the unit, replayed on a computer (median of 10 runs). These are two walks on one
 floor: over seven walks scored this way the medians are 3.7 m for the network and 1.4 m with the map filter.
 
+Video: [a live walk from outdoors over several floors](assets/video/chestnav_live_walk.mp4) (2 min 51 s at 4× speed,
+22 MB). The unit computes the velocity and sends it over the mobile network; a server runs the map filter and a phone
+shows the position on the floor plan. Faces and place names are blurred. The walk has no marked points, so no error is
+counted for it.
+
 ## Download
 
 | Version | Content | Status | Link |
@@ -205,6 +210,7 @@ Questions, problems with the data and corrections: please open an [issue](https:
 
 ## Changelog
 
+- **23 Dec 2026.** Video of a live walk from outdoors over several floors added to the ChestNav section.
 - **23 Dec 2026.** Content updated to 143 recordings: two walks of December 2026 added as test only (a roofed market, a
   new wearer). The benchmark will be rerun on this content.
 - **23 Dec 2026.** Photos of the chest mount, receiver models, comparison of the reference with a phone tracker, and a
