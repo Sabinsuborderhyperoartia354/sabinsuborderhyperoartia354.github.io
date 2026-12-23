@@ -380,21 +380,17 @@
       <div><dt>Model</dt><dd>72&nbsp;kB</dd><span>int8</span></div>
     </dl>
 
-    <h3>Example: a walk through a market</h3>
-    <div class="split">
-      <div>
-        <p>A walk of about 27&nbsp;minutes through the aisles of a roofed traditional market, a site that is not in the dataset, recorded by three units on the chest together with the reference. The velocity network and the map filter are replayed on the recording from a given start position; the walkable grid comes from the same map tool.</p>
-        <ul class="facts">
-          <li><b>Dead reckoning drifts away:</b> the heading of the units drifts by 2 to 14&nbsp;°/min, and the median position error is 36 to 236&nbsp;m over the three units.</li>
-          <li><b>With the map filter</b> the median error is 5.7 to 7.8&nbsp;m (median of 16 runs per unit). The figure shows the unit with 7.8&nbsp;m, in the run with the middle error.</li>
-          <li><b>Not an independent test:</b> the filter here is the server version with 2000 particles, and its settings were adjusted on this walk.</li>
-        </ul>
-      </div>
-      <figure class="photos">
-        <img src="assets/img/chestnav_market.png" width="715" height="902" loading="lazy" alt="Floor plan of a market with three trajectories: the reference along the aisles, the map-filter estimate close to it, and dead reckoning leaving the plan">
-        <figcaption class="muted">One unit on the market walk. Black: reference. Red: velocity network with the map filter. Blue: dead reckoning from the same velocity, without the map.</figcaption>
-      </figure>
-    </div>
+    <h3>Example: a walk on one floor</h3>
+    <p>A loop of 185&nbsp;m in 200&nbsp;s on one floor of a building of the dataset, walked with the unit on the chest after the dataset was frozen. The walker stopped at 13 points marked on the floor plan. The network ran on the unit, without GNSS and without a map. Every trajectory is anchored at the first marked point with the direction of the first leg, and the error is counted at the marked points.</p>
+    <figure class="photos wide">
+      <img src="assets/img/chestnav_floor_walk.png" width="1325" height="545" loading="lazy" alt="Floor plan with three trajectories of one walk and the 13 marked points: the map-filter estimate follows the corridors, the network track is a few metres off, the step-based track is further off">
+      <figcaption class="muted">One walk on one floor. Squares: marked points. Blue: step-based dead reckoning of the unit. Orange: velocity network on the unit. Green: the same velocity with the map filter.</figcaption>
+    </figure>
+    <ul class="facts">
+      <li><b>Median error at the marked points:</b> 5.6&nbsp;m for the step-based dead reckoning, 3.6&nbsp;m for the velocity network, 1.0&nbsp;m with the map filter.</li>
+      <li><b>The map filter</b> is the filter code of the unit, replayed on a computer on the velocity that the unit logged (median of 10 runs).</li>
+      <li><b>A favourable case:</b> normal walking without fast turns. Over seven single-floor walks of this kind the medians are 3.7&nbsp;m for the network and 1.4&nbsp;m with the map filter.</li>
+    </ul>
   </div>
 </section>
 
