@@ -238,7 +238,6 @@
         <tr><td>Passage of stairs and elevators</td><td>distance to the mapped shaft</td><td>109 floor changes, 23 recordings</td><td class="num">0.8&nbsp;m median<br><span class="muted">90th percentile 2.5&nbsp;m</span></td></tr>
         <tr><td>Points marked on the floor plan</td><td>mean error, one rigid alignment per run</td><td>51 and 55 points, 2 runs</td><td class="num">1.05 and 0.80&nbsp;m</td></tr>
         <tr><td>Height against the nominal floor level</td><td>points on the other floors, median</td><td>42 and 46 points</td><td class="num">0.60 and 0.11&nbsp;m</td></tr>
-        <tr><td>Reference without GNSS against RTK</td><td>antennas disabled, outdoors (worst case)</td><td>1 run</td><td class="num">1.8 / 3.5 / 6.6&nbsp;m<br><span class="muted">after 100 / 200 / 300&nbsp;m</span></td></tr>
       </tbody>
     </table>
     </div>
@@ -259,7 +258,7 @@
     <ul class="facts">
       <li><b>Within a segment without stairs the two are equivalent:</b> point by point the difference is not significant.</li>
       <li><b>Over a whole run they differ:</b> the phone tracker loses its heading in the stairwells, while the reference keeps one frame through doors, stairwells and floors.</li>
-      <li><b>Without GNSS the reference is no better:</b> outdoors with its antennas disabled it is 1.8, 3.5 and 6.6&nbsp;m off after 100, 200 and 300&nbsp;m, against 1.8, 1.2 and 3.3&nbsp;m for ARCore. What makes it a ground truth here is the RTK fix before every entry, the single frame, and a measured error.</li>
+      <li><b>What makes it a ground truth here:</b> an RTK fix before every entry, one frame through doors, stairwells and floors, and a measured error.</li>
     </ul>
   </div>
 </section>

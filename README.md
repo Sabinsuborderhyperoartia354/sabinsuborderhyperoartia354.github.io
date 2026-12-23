@@ -95,7 +95,6 @@ odometry inside, in the same frame. Valid labels cover 90.2% of the outdoor and 
 | Indoor: passage of stairs and elevators | distance to the mapped shaft | 109 floor changes, 23 recordings | 0.8 m median (90th percentile 2.5 m) |
 | Indoor: points marked on the floor plan | mean error, one rigid alignment per run | 51 and 55 points, 2 runs | 1.05 and 0.80 m |
 | Indoor: height against the nominal floor level | points on the other floors, median | 42 and 46 points | 0.60 and 0.11 m |
-| Indoor reference without GNSS against RTK | antennas disabled, outdoors (worst case) | 1 run | 1.8 / 3.5 / 6.6 m after 100 / 200 / 300 m |
 
 The indoor figures are preliminary upper bounds from two runs in one building. Read the indoor ground truth as accurate
 to about 1 to 2 m and degrading with the distance since the last RTK fix.
@@ -111,9 +110,7 @@ marked points (mean error, preliminary).
 | Once per run | 1.05 and 0.80 m | 29.5 and 30.7 m |
 
 Within a segment without stairs the two are equivalent. Over a whole run the phone tracker loses its heading in the
-stairwells, while the reference keeps one frame. Without GNSS the reference is no better than the phone tracker:
-outdoors with its antennas disabled it is 1.8, 3.5 and 6.6 m off after 100, 200 and 300 m, against 1.8, 1.2 and 3.3 m
-for ARCore.
+stairwells, while the reference keeps one frame through doors, stairwells and floors.
 
 ## Splits
 
