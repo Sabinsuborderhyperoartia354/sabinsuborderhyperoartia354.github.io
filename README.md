@@ -8,7 +8,7 @@ microcontroller of the unit.
 **Website:** https://chestmountdataset.github.io/
 
 > **Status.** Version 1.0 is in preparation together with the paper. The figures below describe that version and may
-> still change. The files available today are the early release 0.1 (see [Download](#download)).
+> still change.
 
 ## At a glance
 
@@ -170,42 +170,11 @@ unit, without infrastructure in the building and without action of the wearer at
 Cost on the ESP32-S3 (160 MHz): network step 7.6 ms, particle-filter step 5.0 ms, one output about 22 ms of a 200 ms
 cycle, model 72 kB.
 
-Position error after 16 building entries (10 test recordings, two buildings), replayed offline in the configuration of
-the unit and counted from the last good GNSS fix:
-
-| | after 1 min | after 2 min | after 5 min |
-|---|---:|---:|---:|
-| Dead reckoning, median | 3.9 m | 5.4 m | 12.8 m |
-| Entrance snap and map filter, median | 2.2 m | 2.5 m | 5.8 m |
-| 90th percentile | 5.0 m | 8.6 m | 14.1 m |
-| Better than dead reckoning, of 16 | 13 | 12 | 12 |
-
-A small sample: seven of the 16 entries come from two recordings, and after a correction for the three time marks only
-the first difference is significant at 0.01. The numbers are not compared with those of other systems, whose routes,
-references and error definitions differ.
-
-## Limitations and known issues
-
-- **One placement, one device family.** Chest only. Nothing transfers to other placements without new data.
-- **Wearers.** Not recorded per recording. Two units recorded 82 of the 116 outdoor recordings.
-- **Indoor ground truth.** Metre level, checked in one building against points marked by hand.
-- **Outdoor gaps.** Flag-E samples depend on the steps of the unit and are not scored.
-- **Gyroscope range.** ±125 °/s; fast body turns saturate it, about 15 times per hour of normal walking.
-- **IMU time stamps.** Up to 2.9% of the sample intervals are stretched to 12 to 15 ms and compressed in the next batch;
-  no sample is lost.
-- **Magnetometer.** On the two units that recorded most outdoor data the magnetic heading is off by 44 to 54°.
-- **GNSS time stamps.** Their delay (155 ms) was measured on one type of unit and is assumed for the other.
-- **Metric conversion.** The outdoor labels convert latitude and longitude to metres with one constant for both axes:
-  distances are 0.32% too long northwards and 0.12% too short eastwards. Indoor labels are not affected.
-- **Motion.** No running in the recordings.
-- **Consumer GNSS.** 14 of the 147 recordings have none.
-
 ## Download
 
 | Version | Content | Status | Link |
 |---|---|---|---|
 | **1.0** | The dataset described above: 147 recordings, raw streams, ground truth with quality flags, building maps, roles and folds | in preparation, released with the paper | to be announced |
-| 0.1 (July 2026) | Early outdoor release: 113 sessions as HDF5 with JSON metadata, local east-north-up frame per session. Its ground truth fused RTK with step-based dead reckoning; version 1.0 replaces it with a reference that does not use the IMU | available, superseded | [Google Drive folder](https://drive.google.com/drive/folders/1Awp0DR8nec4EEV6K0EZ6NuNFcNc8CS4G?usp=drive_link) |
 
 **Licence.** To be stated with version 1.0. Until then, please ask before redistributing the data.
 
@@ -251,7 +220,6 @@ Questions, problems with the data and corrections: please open an [issue](https:
   section on ChestNav. Website moved to chestmountdataset.github.io.
 - **Dec 2026.** Page and README rewritten for version 1.0 (in preparation): indoor and mixed walks, measured ground-truth
   accuracy, benchmark. Website added.
-- **Jul 2026.** Version 0.1: 113 outdoor sessions.
 
 ## This repository
 

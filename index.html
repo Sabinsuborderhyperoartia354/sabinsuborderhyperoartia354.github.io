@@ -47,7 +47,6 @@
       <a href="#contents">Contents</a>
       <a href="#benchmark">Benchmark</a>
       <a href="#system">System</a>
-      <a href="#issues">Known issues</a>
       <a href="#download">Download</a>
       <a href="#cite">Cite</a>
     </nav>
@@ -180,7 +179,7 @@
         <ul class="facts">
           <li>Consumer GNSS is recorded separately and is never part of the ground truth. 133 of the 147 recordings have it: 99 from a phone and 34 from the unit.</li>
           <li>The indoor reference is logged by the chest unit over a serial link, so both share one clock.</li>
-          <li>Gyroscope range ±125&nbsp;°/s. See <a href="#issues">known issues</a>.</li>
+          <li>Gyroscope range ±125&nbsp;°/s.</li>
         </ul>
       </div>
       <figure class="photos">
@@ -381,62 +380,10 @@
       <div><dt>One output</dt><dd>≈ 22&nbsp;ms</dd><span>of a 200&nbsp;ms cycle</span></div>
       <div><dt>Model</dt><dd>72&nbsp;kB</dd><span>int8</span></div>
     </dl>
-
-    <h3>After a building entry</h3>
-    <p>Because the reference is continuous through the door, the error can be counted from the last good GNSS fix. The entries are replayed offline on the recordings, in the configuration of the unit.</p>
-    <div class="tablewrap">
-    <table class="narrow">
-      <caption>16 building entries in 10 test recordings and two buildings. Position error.</caption>
-      <thead><tr><th></th><th class="num">after 1 min</th><th class="num">after 2 min</th><th class="num">after 5 min</th></tr></thead>
-      <tbody>
-        <tr><td>Dead reckoning, median</td><td class="num">3.9&nbsp;m</td><td class="num">5.4&nbsp;m</td><td class="num">12.8&nbsp;m</td></tr>
-        <tr><td>Entrance snap and map filter, median</td><td class="num">2.2&nbsp;m</td><td class="num">2.5&nbsp;m</td><td class="num">5.8&nbsp;m</td></tr>
-        <tr><td class="sub">90th percentile</td><td class="num">5.0&nbsp;m</td><td class="num">8.6&nbsp;m</td><td class="num">14.1&nbsp;m</td></tr>
-        <tr><td class="sub">better than dead reckoning, of 16</td><td class="num">13</td><td class="num">12</td><td class="num">12</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <ul class="facts">
-      <li><b>The map about halves the error after an entry,</b> but it does not repair a heading that drifts fast: in the four entries with the largest heading drift the filter is better than dead reckoning in one at two minutes.</li>
-      <li><b>At the door</b> the last good GNSS fix is a median 10.1&nbsp;m from the wearer, the start of the filter after the snap is 2.2&nbsp;m off, and the floor of the snapped entrance is the true one in all 16.</li>
-      <li><b>The heading carried inside matters:</b> on 13 indoor and mixed recordings the GNSS-calibrated heading filter lowers the median error five minutes after a GNSS loss from 17.7 to 8.0&nbsp;m against a constant offset (better in 11 of 13).</li>
-      <li><b>A small sample:</b> seven of the 16 entries come from two recordings, and after a correction for the three time marks only the first difference is significant at 0.01.</li>
-    </ul>
-    <p class="note">The system is scored on these recordings and on a few live walks in one building. Its numbers are not compared with those of other systems, whose routes, references and error definitions differ.</p>
   </div>
 </section>
 
-<section id="issues">
-  <div class="wrap">
-    <h2>Limitations and known issues</h2>
-    <ul class="issues">
-      <li><b>One placement, one device family.</b> Chest only. Nothing transfers to other placements without new data.</li>
-      <li><b>Wearers.</b> Who wore the unit was not recorded per recording, so there is no split by person. Two units recorded 82 of the 116 outdoor recordings.</li>
-      <li><b>Indoor ground truth.</b> Metre level, checked in one building against points marked by hand; its scale differs from the floor plans by 3 to 5%.</li>
-      <li><b>Outdoor gaps.</b> Valid labels cover 90.2% of the outdoor time. Flag-E samples depend on the steps of the unit and are not scored.</li>
-      <li><b>Gyroscope range.</b> ±125&nbsp;°/s. Fast body turns saturate it, about 15 times per hour of normal walking; the saturation level differs between units.</li>
-      <li><b>IMU time stamps.</b> Stamped when the host reads the sensor buffer: up to 2.9% of the sample intervals are stretched to 12 to 15&nbsp;ms and compressed in the next batch. No sample is lost.</li>
-      <li><b>Magnetometer.</b> On the two units that recorded most outdoor data the magnetic heading is off by 44 to 54° after a per-recording hard-iron calibration.</li>
-      <li><b>GNSS time stamps.</b> Their delay (155&nbsp;ms) was measured on one type of unit and is assumed for the other.</li>
-      <li><b>Local coordinates.</b> The east and north coordinates of the outdoor labels used for the figures on this page were converted with a spherical approximation: 0.32% too long northwards and 0.12% too short eastwards. The release gives geodetic coordinates.</li>
-      <li><b>Motion.</b> No running in the recordings.</li>
-      <li><b>Consumer GNSS.</b> 14 of the 147 recordings have none.</li>
-      <li><b>System evaluation.</b> Sixteen entries into two buildings, replayed offline, and a few live walks in one building.</li>
-    </ul>
-
-    <h3>Frequent questions</h3>
-    <div class="faq">
-      <details><summary>Does the ground truth use the IMU of the unit?</summary><p>No, with one marked exception: outdoor samples with flag E (RTK gaps of 5 to 30&nbsp;s) are bridged with the steps of the unit. They are flagged and left out of all scores on this page.</p></details>
-      <details><summary>Are walks recorded by several units counted more than once?</summary><p>Yes. Hours and distance are summed over the 147 recordings, and on 18 walks two or three units recorded the same route at the same time (42 recordings). The recorded distance is therefore not the distance walked.</p></details>
-      <details><summary>Is the consumer GNSS part of the ground truth?</summary><p>No. It is a recorded stream like the IMU, kept so that methods can decide when to stop trusting it near a building. 133 of the 147 recordings have it.</p></details>
-      <details><summary>How accurate is the indoor ground truth?</summary><p>Metres, and it degrades with the distance walked since the last RTK fix. The checks behind that statement were done in one building, so treat it as an upper bound and not as a specification.</p></details>
-      <details><summary>How is the indoor reference carried?</summary><p>On the chest, on the same mount as the unit: the unit is clipped in a holder above the reference receiver. The labels use the position, velocity and course of the reference, not its attitude.</p></details>
-      <details><summary>Can I train a model for a phone in the hand?</summary><p>Not from this dataset. Every recording comes from a unit on the chest.</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="download" class="alt">
+<section id="download">
   <div class="wrap">
     <h2>Download</h2>
     <div class="tablewrap">
@@ -444,7 +391,6 @@
       <thead><tr><th>Version</th><th>Content</th><th>Status</th><th>Link</th></tr></thead>
       <tbody>
         <tr><td><b>1.0</b></td><td>The dataset described on this page: 147 recordings, raw streams, ground truth with quality flags, building maps, roles and folds.</td><td>In preparation, released with the paper</td><td class="muted">to be announced</td></tr>
-        <tr><td>0.1 (July 2026)</td><td>Early outdoor release: 113 sessions as HDF5 with JSON metadata, local east-north-up frame per session. Its ground truth fused RTK with step-based dead reckoning; version 1.0 replaces it with a reference that does not use the IMU.</td><td>Available, superseded</td><td><a href="https://drive.google.com/drive/folders/1Awp0DR8nec4EEV6K0EZ6NuNFcNc8CS4G?usp=drive_link" rel="noopener">Google Drive folder</a></td></tr>
       </tbody>
     </table>
     </div>
@@ -473,7 +419,7 @@
   </div>
 </section>
 
-<section id="cite">
+<section id="cite" class="alt">
   <div class="wrap">
     <h2>Cite and contact</h2>
     <p>The paper that describes the dataset is in preparation. Until it is published, please cite this page:</p>
@@ -498,7 +444,6 @@
     <ul class="log">
       <li><time datetime="2026-12-23">23 Dec 2026</time> Photos of the chest mount, receiver models, comparison of the reference with a phone tracker, and a section on ChestNav. Page moved to chestmountdataset.github.io.</li>
       <li><time datetime="2026-12">Dec 2026</time> Page rewritten for version 1.0 (in preparation): indoor and mixed walks, measured ground-truth accuracy, benchmark.</li>
-      <li><time datetime="2026-07">Jul 2026</time> Version 0.1: 113 outdoor sessions.</li>
     </ul>
   </div>
 </section>
