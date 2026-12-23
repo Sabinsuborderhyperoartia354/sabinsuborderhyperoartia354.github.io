@@ -70,7 +70,9 @@ motion, mount and role of every recording.
 
 ## Ground truth
 
-**Outdoors** the reference is built from fixed RTK epochs alone. Every sample carries a flag for the gap it lies in:
+**Outdoors** the reference is built from fixed RTK epochs alone. Over the 116 outdoor recordings, RTK is fixed in 91.0%
+of the epochs between the first and the last fix, with a median of 98.6% per recording. Every sample carries a flag for
+the gap it lies in:
 
 | Flag | Gap to the nearest fix | Method |
 |---|---|---|
