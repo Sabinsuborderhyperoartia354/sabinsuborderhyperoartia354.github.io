@@ -70,41 +70,16 @@ motion, mount and role of every recording.
 
 ## Ground truth
 
-**Outdoors** the reference is built from fixed RTK epochs alone. Over the 109 outdoor recordings, RTK is fixed in 90.4%
-of the epochs between the first and the last fix, with a median of 98.6% per recording. Every sample carries a flag for
-the gap it lies in:
+**Outdoors** the reference is built from fixed RTK epochs. Over the 109 outdoor recordings, RTK is fixed in 90.4% of the
+epochs between the first and the last fix, with a median of 98.6% per recording.
 
-| Flag | Gap to the nearest fix | Method |
-|---|---|---|
-| F | within 2.5 s | spline through the fixes |
-| S | 2.5 to 5 s | interpolation with the RTK velocities |
-| E | 5 to 30 s | smoothed filter that uses the steps of the unit; marked, and not used for scoring |
-| X | longer | not bridged |
+**Indoors** the reference is the position of the RTK and visual-inertial receiver on the chest mount: an RTK fix under
+open sky, then the same frame inside. It was compared with a phone tracker at points marked on the floor plan.
 
-**Indoors** the reference is the position of the receiver on the chest mount: an RTK fix under open sky, then visual-inertial
-odometry inside, in the same frame. Valid labels cover 90.2% of the outdoor and 99.4% of the indoor reference time.
+### Indoors, against a phone tracker
 
-### Measured accuracy
-
-| Quantity | Measured by | Sample | Result |
-|---|---|---|---|
-| Static noise, horizontal / vertical | scatter while standing still | 22 periods, 15 recordings | 0.9 / 0.9 cm |
-| Height repeatability | revisits closer than 0.5 m | 614 pairs, 33 recordings | 3.6 cm median |
-| Bridged RTK gap of 10 / 30 / 60 s | masked RTK, smoothed filter | 42 recordings | 13 / 28 / 53 cm (90th percentile 0.41 / 0.90 / 1.5 m) |
-| Same gaps, linear interpolation | | | 0.28 / 1.6 / 4.7 m |
-| Offset of the indoor reference to the IMU | cross-correlation, 95% bound | 18 recordings | 21 ms median, 54 ms max |
-| Delay of the GNSS time stamps of the unit | GPS time of the reference | 20 recordings | 155 ms (s.d. 6.7 ms) |
-| Indoor: passage of stairs and elevators | distance to the mapped shaft | 109 floor changes, 23 recordings | 0.8 m median (90th percentile 2.5 m) |
-| Indoor: points marked on the floor plan | mean error, one rigid alignment per run | 51 and 55 points, 2 runs | 1.05 and 0.80 m |
-| Indoor: height against the nominal floor level | points on the other floors, median | 42 and 46 points | 0.60 and 0.11 m |
-
-The indoor figures are preliminary upper bounds from two runs in one building. Read the indoor ground truth as accurate
-to about 1 to 2 m and degrading with the distance since the last RTK fix.
-
-### Against a phone tracker
-
-In the two indoor runs a phone running ARCore was rigidly attached to the reference, and both were compared at the
-marked points (mean error, preliminary).
+In two indoor runs a phone running ARCore was rigidly attached to the reference, and both were compared at the marked
+points (mean error, preliminary; two runs of 15 min over five and six floors).
 
 | Alignment to the plan | Reference | ARCore |
 |---|---:|---:|
