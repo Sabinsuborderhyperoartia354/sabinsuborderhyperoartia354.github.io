@@ -14,24 +14,24 @@ microcontroller of the unit.
 
 | | |
 |---|---|
-| Recordings | 147, from 14 units |
-| Ground-truth time | 36.3 h, on 61 days between October 2025 and December 2026 |
-| Recorded distance | 127 km (median recording 12 min, 0.67 km) |
-| Outdoor | 116 recordings, 26.5 h, 92.9 km |
-| Indoor and mixed | 31 recordings, 9.8 h, 34.3 km |
-| Buildings | 4 at 3 sites, 2 to 8 floors per walk |
-| Door crossings | 94 (51 entries, 43 exits) |
-| Floor changes | 143, by stairs and elevators |
+| Recordings | 143, from 13 units |
+| Ground-truth time | 36.3 h, on 63 days between October 2025 and December 2026 |
+| Recorded distance | 131 km (median recording 13 min, 0.75 km) |
+| Outdoor | 109 recordings, 24.6 h, 89.5 km |
+| Indoor and mixed | 34 recordings, 11.7 h, 41.6 km |
+| Buildings | 4, with 2 to 8 floors per walk, and a roofed market |
+| Door crossings | 101 (55 entries, 46 exits) |
+| Floor changes | 148, by stairs and elevators |
 | Labelled subsets | backward walking, sidestepping, unit rotated by 90° or 180°, walks recorded by 2 or 3 units at once |
 
-Hours and distance are summed over the recordings. On 18 walks two or three units recorded the same route at the same
-time (42 recordings), so the recorded distance is not the distance walked.
+Hours and distance are summed over the recordings. On 16 walks two or three units recorded the same route at the same
+time (34 recordings), so the recorded distance is not the distance walked.
 
 ## The device
 
 <img src="assets/img/rig_worn_crop.jpg" alt="The chest mount as worn: reference receiver with two GNSS antennas, unit clipped above it" width="360"> <img src="assets/img/rig_table.jpg" alt="Front view of the chest mount on a table" width="360">
 
-The unit is a KTag: a tag built around an ESP32-S3 microcontroller and worn on the chest. All 14 units carry the same
+The unit is a KTag: a tag built around an ESP32-S3 microcontroller and worn on the chest. All 13 units carry the same
 inertial, magnetic and pressure sensors. Its GNSS receiver is a u-blox NEO-F10N. The units that record the outdoor
 reference carry a u-blox ZED-F9P RTK module in its place; they only collect data, and ChestNav runs on units with the
 NEO-F10N. On walks that enter buildings the unit is clipped above the Vision-RTK 2 reference on one chest mount
@@ -49,7 +49,7 @@ NEO-F10N. On walks that enter buildings the unit is clipped above the Vision-RTK
 | Reference, outdoor | u-blox ZED-F9P (RTK), antenna on a chest unit | 1 Hz |
 | Reference, indoor | Fixposition Vision-RTK 2, on the same chest mount as the unit | logged by the unit |
 
-The consumer GNSS is a recorded stream and never part of the ground truth. 133 of the 147 recordings have it: 99 from
+The consumer GNSS is a recorded stream and never part of the ground truth. 133 of the 143 recordings have it: 99 from
 a phone and 34 from the unit.
 
 ### File format
@@ -70,7 +70,7 @@ motion, mount and role of every recording.
 
 ## Ground truth
 
-**Outdoors** the reference is built from fixed RTK epochs alone. Over the 116 outdoor recordings, RTK is fixed in 91.0%
+**Outdoors** the reference is built from fixed RTK epochs alone. Over the 109 outdoor recordings, RTK is fixed in 90.4%
 of the epochs between the first and the last fix, with a median of 98.6% per recording. Every sample carries a flag for
 the gap it lies in:
 
@@ -119,6 +119,7 @@ stairwells, while the reference keeps one frame through doors, stairwells and fl
 | | Recordings | Hours | km |
 |---|---:|---:|---:|
 | Test (five-fold cross-validation) | 69 | 15.9 | 57.1 |
+| Test only (in no training set: a roofed market, a new wearer) | 3 | 1.9 | 7.3 |
 | Training only | 71 | 18.5 | 66.7 |
 
 Folds are grouped over collection days and multi-unit walks, so a route walked on one day is never in training and test
@@ -187,7 +188,7 @@ floor: over seven walks scored this way the medians are 3.7 m for the network an
 
 | Version | Content | Status | Link |
 |---|---|---|---|
-| **1.0** | The dataset described above: 147 recordings, raw streams, ground truth with quality flags, building maps, roles and folds | in preparation, released with the paper | to be announced |
+| **1.0** | The dataset described above: 143 recordings, raw streams, ground truth with quality flags, building maps, roles and folds | in preparation, released with the paper | to be announced |
 
 **Licence.** To be stated with version 1.0. Until then, please ask before redistributing the data.
 
@@ -229,6 +230,8 @@ Questions, problems with the data and corrections: please open an [issue](https:
 
 ## Changelog
 
+- **23 Dec 2026.** Content updated to 143 recordings: two walks of December 2026 added as test only (a roofed market, a
+  new wearer). The benchmark will be rerun on this content.
 - **23 Dec 2026.** Photos of the chest mount, receiver models, comparison of the reference with a phone tracker, and a
   section on ChestNav. Website moved to chestmountdataset.github.io.
 - **Dec 2026.** Page and README rewritten for version 1.0 (in preparation): indoor and mixed walks, measured ground-truth

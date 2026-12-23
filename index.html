@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chest-Mount RTK Pedestrian Navigation Dataset</title>
-<meta name="description" content="A pedestrian inertial dataset recorded with a low-cost chest-worn unit: 147 recordings, 36 hours, with one geo-referenced ground-truth trajectory that continues from outdoors through building entrances and whose accuracy is measured on the recorded routes. With ChestNav, a navigation system that runs on the unit.">
+<meta name="description" content="A pedestrian inertial dataset recorded with a low-cost chest-worn unit: 143 recordings, 36 hours, with one geo-referenced ground-truth trajectory that continues from outdoors through building entrances and whose accuracy is measured on the recorded routes. With ChestNav, a navigation system that runs on the unit.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chest-Mount RTK Pedestrian Navigation Dataset">
-<meta property="og:description" content="147 recordings, 36 h with a chest-worn inertial unit. Geo-referenced ground truth from outdoors into buildings, with measured accuracy.">
+<meta property="og:description" content="143 recordings, 36 h with a chest-worn inertial unit. Geo-referenced ground truth from outdoors into buildings, with measured accuracy.">
 <meta property="og:url" content="https://chestmountdataset.github.io/">
 <meta property="og:image" content="https://chestmountdataset.github.io/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Chest-Mount RTK Pedestrian Navigation Dataset",
-  "description": "Pedestrian inertial navigation dataset recorded with a low-cost chest-worn unit (IMU, magnetometer, barometer, consumer GNSS). 147 recordings, 36 hours, outdoors and through the entrances of four multi-floor buildings. The ground truth is one geo-referenced (WGS84) trajectory from RTK-GNSS outdoors and an RTK and visual-inertial reference indoors, with its accuracy measured on the recorded routes.",
+  "description": "Pedestrian inertial navigation dataset recorded with a low-cost chest-worn unit (IMU, magnetometer, barometer, consumer GNSS). 143 recordings, 36 hours, outdoors, through the entrances of four multi-floor buildings and through a roofed market. The ground truth is one geo-referenced (WGS84) trajectory from RTK-GNSS outdoors and an RTK and visual-inertial reference indoors, with its accuracy measured on the recorded routes.",
   "keywords": ["pedestrian inertial navigation", "map-aided particle filter", "embedded systems", "inertial odometry", "pedestrian dead reckoning", "RTK-GNSS", "ground truth", "wearable sensors", "indoor positioning", "seamless positioning"],
   "url": "https://chestmountdataset.github.io/",
   "isAccessibleForFree": true,
@@ -74,16 +74,16 @@
       <figcaption>
         <span class="legend"><i class="sw s1"></i>Outdoor</span>
         <span class="legend"><i class="sw s2"></i>Indoor and mixed</span>
-        <span class="muted">Reference trajectories of 112 of the 123 walks. Hover a line for the walk.</span>
+        <span class="muted">Reference trajectories of 112 of the 125 walks. Hover a line for the walk.</span>
       </figcaption>
     </figure>
   </div>
   <div class="wrap">
     <dl class="tiles" aria-label="Key figures">
-      <div><dt>Recordings</dt><dd>147</dd><span>14 units, 61 days</span></div>
+      <div><dt>Recordings</dt><dd>143</dd><span>13 units, 63 days</span></div>
       <div><dt>Ground-truth time</dt><dd>36.3&nbsp;h</dd><span>Oct 2025 to Dec 2026</span></div>
-      <div><dt>Recorded distance</dt><dd>127&nbsp;km</dd><span>median recording 12 min, 0.67 km</span></div>
-      <div><dt>Buildings</dt><dd>4</dd><span>3 sites, 2 to 8 floors per walk</span></div>
+      <div><dt>Recorded distance</dt><dd>131&nbsp;km</dd><span>median recording 13 min, 0.75 km</span></div>
+      <div><dt>Buildings</dt><dd>4</dd><span>and a roofed market; 2 to 8 floors per walk</span></div>
       <div><dt>Door crossings</dt><dd>94</dd><span>51 entries, 43 exits</span></div>
       <div><dt>Floor changes</dt><dd>143</dd><span>stairs and elevators</span></div>
     </dl>
@@ -177,7 +177,7 @@
         </table>
         </div>
         <ul class="facts">
-          <li>Consumer GNSS is recorded separately and is never part of the ground truth. 133 of the 147 recordings have it: 99 from a phone and 34 from the unit.</li>
+          <li>Consumer GNSS is recorded separately and is never part of the ground truth. 133 of the 143 recordings have it: 99 from a phone and 34 from the unit.</li>
           <li>The indoor reference is logged by the chest unit over a serial link, so both share one clock.</li>
           <li>Gyroscope range ±125&nbsp;°/s.</li>
         </ul>
@@ -197,7 +197,7 @@
     <div class="split">
       <div>
         <h3>How it is built</h3>
-        <p><strong>Outdoors</strong> the reference is built from fixed RTK epochs alone. Over the 116 outdoor recordings, RTK is fixed in 91.0% of the epochs between the first and the last fix, with a median of 98.6% per recording. Every sample carries a flag for the gap it lies in:</p>
+        <p><strong>Outdoors</strong> the reference is built from fixed RTK epochs alone. Over the 109 outdoor recordings, RTK is fixed in 90.4% of the epochs between the first and the last fix, with a median of 98.6% per recording. Every sample carries a flag for the gap it lies in:</p>
         <ul class="flags">
           <li><b>F</b> within 2.5&nbsp;s of a fix: spline through the fixes</li>
           <li><b>S</b> gap of 2.5 to 5&nbsp;s: interpolation with the RTK velocities</li>
@@ -273,25 +273,26 @@
           <caption>Hours and distance are summed over the recordings.</caption>
           <thead><tr><th></th><th class="num">Recordings</th><th class="num">Hours</th><th class="num">km</th></tr></thead>
           <tbody>
-            <tr><td><i class="sw s1"></i>Outdoor</td><td class="num">116</td><td class="num">26.5</td><td class="num">92.9</td></tr>
-            <tr><td><i class="sw s2"></i>Indoor and mixed</td><td class="num">31</td><td class="num">9.8</td><td class="num">34.3</td></tr>
-            <tr class="total"><td>All</td><td class="num">147</td><td class="num">36.3</td><td class="num">127.2</td></tr>
+            <tr><td><i class="sw s1"></i>Outdoor</td><td class="num">109</td><td class="num">24.6</td><td class="num">89.5</td></tr>
+            <tr><td><i class="sw s2"></i>Indoor and mixed</td><td class="num">34</td><td class="num">11.7</td><td class="num">41.6</td></tr>
+            <tr class="total"><td>All</td><td class="num">143</td><td class="num">36.3</td><td class="num">131.1</td></tr>
             <tr><td class="sub">Test (cross-validation)</td><td class="num">69</td><td class="num">15.9</td><td class="num">57.1</td></tr>
+            <tr><td class="sub">Test only</td><td class="num">3</td><td class="num">1.9</td><td class="num">7.3</td></tr>
             <tr><td class="sub">Training only</td><td class="num">71</td><td class="num">18.5</td><td class="num">66.7</td></tr>
           </tbody>
         </table>
         </div>
         <ul class="facts">
-          <li><b>Indoor and mixed recordings</b> start under open sky, enter a building and leave again, with one to five entries per walk.</li>
-          <li><b>Irregular motion</b>, labelled: backward walking (7 recordings), sidestepping (6), unit rotated by 90° (3) or 180° (2) in its holder.</li>
-          <li><b>Several units on one walk:</b> 18 walks were recorded by two or three units at once (42 recordings).</li>
-          <li><b>Pace:</b> the wearer moves 94% of the time, at a median 1.17&nbsp;m/s. No running.</li>
-          <li><b>Splits:</b> five folds over collection days and multi-unit walks, so a route walked on one day is never in training and test at once. Wearers were not recorded per recording, so there is no split by person.</li>
+          <li><b>Indoor and mixed recordings</b> start under open sky, enter a building and leave again, with one to five entries per walk. One walk passes through a roofed market on a single level.</li>
+          <li><b>Irregular motion</b>, labelled: backward walking (4 recordings), sidestepping (2), unit rotated by 90° (3) or 180° (2) in its holder.</li>
+          <li><b>Several units on one walk:</b> 16 walks were recorded by two or three units at once (34 recordings).</li>
+          <li><b>Pace:</b> the wearer moves 95% of the time, at a median 1.18&nbsp;m/s. No running.</li>
+          <li><b>Splits:</b> five folds over collection days and multi-unit walks, so a route walked on one day is never in training and test at once. Two walks of December 2026, in the market and by a new wearer, are test only: they are in no training set. Wearers were not recorded per recording, so there is no split by person.</li>
         </ul>
       </div>
       <figure>
         <div class="viz" id="hist" role="img" aria-label="Histogram of recording durations, outdoor and indoor"></div>
-        <figcaption><span class="legend"><i class="sw s1"></i>Outdoor</span><span class="legend"><i class="sw s2"></i>Indoor and mixed</span><span class="muted">Duration of the 147 recordings, in 5-minute bins.</span></figcaption>
+        <figcaption><span class="legend"><i class="sw s1"></i>Outdoor</span><span class="legend"><i class="sw s2"></i>Indoor and mixed</span><span class="muted">Duration of the 143 recordings, in 5-minute bins.</span></figcaption>
       </figure>
     </div>
 
@@ -411,7 +412,7 @@
     <table>
       <thead><tr><th>Version</th><th>Content</th><th>Status</th><th>Link</th></tr></thead>
       <tbody>
-        <tr><td><b>1.0</b></td><td>The dataset described on this page: 147 recordings, raw streams, ground truth with quality flags, building maps, roles and folds.</td><td>In preparation, released with the paper</td><td class="muted">to be announced</td></tr>
+        <tr><td><b>1.0</b></td><td>The dataset described on this page: 143 recordings, raw streams, ground truth with quality flags, building maps, roles and folds.</td><td>In preparation, released with the paper</td><td class="muted">to be announced</td></tr>
       </tbody>
     </table>
     </div>
@@ -463,6 +464,7 @@
     </ul>
     <h3>Changelog</h3>
     <ul class="log">
+      <li><time datetime="2026-12-23">23 Dec 2026</time> Content updated to 143 recordings: two walks of December 2026 added as test only (a roofed market, a new wearer). The benchmark will be rerun on this content.</li>
       <li><time datetime="2026-12-23">23 Dec 2026</time> Photos of the chest mount, receiver models, comparison of the reference with a phone tracker, and a section on ChestNav. Page moved to chestmountdataset.github.io.</li>
       <li><time datetime="2026-12">Dec 2026</time> Page rewritten for version 1.0 (in preparation): indoor and mixed walks, measured ground-truth accuracy, benchmark.</li>
     </ul>
