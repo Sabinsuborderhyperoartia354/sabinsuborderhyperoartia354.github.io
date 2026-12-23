@@ -169,14 +169,21 @@ unit, without infrastructure in the building and without action of the wearer at
 Cost on the ESP32-S3 (160 MHz): network step 7.6 ms, particle-filter step 5.0 ms, one output about 22 ms of a 200 ms
 cycle, model 72 kB.
 
-<img src="assets/img/chestnav_floor_walk.png" alt="One walk on one floor: marked points, step-based track, network track and map-filter track" width="720">
+<img src="assets/img/chestnav_floor_walks.png" alt="Two walks on one floor: marked points, step-based track, network track and map-filter track" width="720">
 
-Example: a loop of 185 m in 200 s on one floor of a building of the dataset, walked after the dataset was frozen, with
-13 stops at points marked on the floor plan. The network ran on the unit, without GNSS and without a map. Anchored at
-the first marked point, the median error at the marked points is 5.6 m for the step-based dead reckoning of the unit,
-3.6 m for the velocity network and 1.0 m with the map filter (the filter code of the unit, replayed on a computer;
-median of 10 runs). This is a favourable case, normal walking without fast turns: over seven single-floor walks of this
-kind the medians are 3.7 m for the network and 1.4 m with the map filter.
+Example: two loops on one floor of a building of the dataset, walked after the dataset was frozen, with stops at points
+marked on the floor plan. The network ran on the unit, without GNSS and without a map; every trajectory is anchored at
+the first marked point. Median error at the marked points:
+
+| | (a) normal walking | (b) with sidestepping and backward walking |
+|---|---:|---:|
+| Walk | 185 m, 13 points | 212 m, 16 points |
+| Step-based dead reckoning of the unit | 5.6 m | 16.3 m |
+| Velocity network on the unit | 3.6 m | 4.7 m |
+| Velocity network with the map filter | 1.0 m | 1.5 m |
+
+The map filter is the filter code of the unit, replayed on a computer (median of 10 runs). These are two walks on one
+floor: over seven walks scored this way the medians are 3.7 m for the network and 1.4 m with the map filter.
 
 ## Download
 

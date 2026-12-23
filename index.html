@@ -380,16 +380,28 @@
       <div><dt>Model</dt><dd>72&nbsp;kB</dd><span>int8</span></div>
     </dl>
 
-    <h3>Example: a walk on one floor</h3>
-    <p>A loop of 185&nbsp;m in 200&nbsp;s on one floor of a building of the dataset, walked with the unit on the chest after the dataset was frozen. The walker stopped at 13 points marked on the floor plan. The network ran on the unit, without GNSS and without a map. Every trajectory is anchored at the first marked point with the direction of the first leg, and the error is counted at the marked points.</p>
+    <h3>Example: two walks on one floor</h3>
+    <p>Two loops on one floor of a building of the dataset, walked with the unit on the chest after the dataset was frozen. The walker stopped at points marked on the floor plan. The network ran on the unit, without GNSS and without a map. Every trajectory is anchored at the first marked point with the direction of the first leg, and the error is counted at the marked points.</p>
     <figure class="photos wide">
-      <img src="assets/img/chestnav_floor_walk.png" width="1325" height="545" loading="lazy" alt="Floor plan with three trajectories of one walk and the 13 marked points: the map-filter estimate follows the corridors, the network track is a few metres off, the step-based track is further off">
-      <figcaption class="muted">One walk on one floor. Squares: marked points. Blue: step-based dead reckoning of the unit. Orange: velocity network on the unit. Green: the same velocity with the map filter.</figcaption>
+      <img src="assets/img/chestnav_floor_walks.png" width="1332" height="962" loading="lazy" alt="Two floor plans with three trajectories each and the marked points. In the first walk all three follow the corridors within a few metres. In the second, with sidestepping and backward legs, the step-based track leaves the route while the network track stays near it and the map-filter track stays in the corridors">
+      <figcaption class="muted">Squares: marked points. Blue: step-based dead reckoning of the unit. Orange: velocity network on the unit. Green: the same velocity with the map filter. Yellow and purple bands: legs walked sideways and backward. The three numbers are the median errors in that order.</figcaption>
     </figure>
+    <div class="tablewrap">
+    <table class="narrow">
+      <caption>Median error at the marked points.</caption>
+      <thead><tr><th></th><th class="num">(a) normal walking</th><th class="num">(b) with sidestepping and backward walking</th></tr></thead>
+      <tbody>
+        <tr><td>Walk</td><td class="num">185&nbsp;m, 13 points</td><td class="num">212&nbsp;m, 16 points</td></tr>
+        <tr><td>Step-based dead reckoning of the unit</td><td class="num">5.6&nbsp;m</td><td class="num">16.3&nbsp;m</td></tr>
+        <tr><td>Velocity network on the unit</td><td class="num">3.6&nbsp;m</td><td class="num">4.7&nbsp;m</td></tr>
+        <tr><td>Velocity network with the map filter</td><td class="num">1.0&nbsp;m</td><td class="num">1.5&nbsp;m</td></tr>
+      </tbody>
+    </table>
+    </div>
     <ul class="facts">
-      <li><b>Median error at the marked points:</b> 5.6&nbsp;m for the step-based dead reckoning, 3.6&nbsp;m for the velocity network, 1.0&nbsp;m with the map filter.</li>
+      <li><b>Steps fail when the gait changes:</b> in walk (b), 6 of the 15 legs are walked sideways and 4 backward. The step-based track leaves the route there; the learned velocity follows the motion.</li>
       <li><b>The map filter</b> is the filter code of the unit, replayed on a computer on the velocity that the unit logged (median of 10 runs).</li>
-      <li><b>A favourable case:</b> normal walking without fast turns. Over seven single-floor walks of this kind the medians are 3.7&nbsp;m for the network and 1.4&nbsp;m with the map filter.</li>
+      <li><b>Two walks on one floor:</b> they show the chain at work, not its general accuracy. Over seven walks scored this way the medians are 3.7&nbsp;m for the network and 1.4&nbsp;m with the map filter.</li>
     </ul>
   </div>
 </section>
