@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chest-Mount RTK Pedestrian Navigation Dataset</title>
+<meta name="description" content="A pedestrian inertial dataset recorded with a low-cost chest-worn unit: 147 recordings, 36 hours, with one geo-referenced ground-truth trajectory that continues from outdoors through building entrances and whose accuracy is measured on the recorded routes. With ChestNav, a navigation system that runs on the unit.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chest-Mount RTK Pedestrian Navigation Dataset">
+<meta property="og:description" content="147 recordings, 36 h with a chest-worn inertial unit. Geo-referenced ground truth from outdoors into buildings, with measured accuracy.">
+<meta property="og:url" content="https://chestmountdataset.github.io/">
+<meta property="og:image" content="https://chestmountdataset.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chestmountdataset.github.io/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E%3Cpath d='M6 22 L12 12 L17 18 L21 9 L26 16' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Chest-Mount RTK Pedestrian Navigation Dataset",
+  "description": "Pedestrian inertial navigation dataset recorded with a low-cost chest-worn unit (IMU, magnetometer, barometer, consumer GNSS). 147 recordings, 36 hours, outdoors and through the entrances of four multi-floor buildings. The ground truth is one geo-referenced (WGS84) trajectory from RTK-GNSS outdoors and an RTK and visual-inertial reference indoors, with its accuracy measured on the recorded routes.",
+  "keywords": ["pedestrian inertial navigation", "map-aided particle filter", "embedded systems", "inertial odometry", "pedestrian dead reckoning", "RTK-GNSS", "ground truth", "wearable sensors", "indoor positioning", "seamless positioning"],
+  "url": "https://chestmountdataset.github.io/",
+  "isAccessibleForFree": true,
+  "measurementTechnique": ["inertial measurement unit", "RTK-GNSS", "visual-inertial odometry", "barometer", "magnetometer"],
+  "variableMeasured": ["acceleration", "angular rate", "magnetic field", "pressure", "GNSS position", "reference trajectory", "velocity"],
+  "temporalCoverage": "2025-10/2026-12"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Top of page">
+      <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M6 22 L12 12 L17 18 L21 9 L26 16" fill="none" stroke="var(--page)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Chest-Mount RTK Dataset</span>
+    </a>
+    <button class="navtoggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#device">Device</a>
+      <a href="#gt">Ground truth</a>
+      <a href="#contents">Contents</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#system">System</a>
+      <a href="#issues">Known issues</a>
+      <a href="#download">Download</a>
+      <a href="#cite">Cite</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Pedestrian inertial navigation · dataset</p>
+      <h1>A chest-worn inertial dataset with measured, geo-referenced ground truth, from outdoors into buildings</h1>
+      <p class="lede">Recorded on a low-cost unit worn on the chest: IMU, magnetometer, barometer and consumer GNSS. One WGS84 reference trajectory follows the wearer from open sky through building entrances and over floor changes, and its accuracy is measured on the recorded routes. A navigation system trained on the data, ChestNav, runs in real time on the microcontroller of the unit.</p>
+      <p class="actions">
+        <a class="btn primary" href="#download">Download</a>
+        <a class="btn" href="#contents">Browse the walks</a>
+        <a class="btn" href="#system">ChestNav</a>
+        <a class="btn" href="#cite">Cite</a>
+      </p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Version 1.0 is in preparation together with the paper. Figures on this page describe that version and may still change.</p>
+    </div>
+    <figure class="mapcard">
+      <div class="viz" id="map" role="img" aria-label="Map of the reference trajectories of 112 walks on and around the campus"></div>
+      <figcaption>
+        <span class="legend"><i class="sw s1"></i>Outdoor</span>
+        <span class="legend"><i class="sw s2"></i>Indoor and mixed</span>
+        <span class="muted">Reference trajectories of 112 of the 123 walks. Hover a line for the walk.</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <dl class="tiles" aria-label="Key figures">
+      <div><dt>Recordings</dt><dd>147</dd><span>14 units, 61 days</span></div>
+      <div><dt>Ground-truth time</dt><dd>36.3&nbsp;h</dd><span>Oct 2025 to Dec 2026</span></div>
+      <div><dt>Recorded distance</dt><dd>127&nbsp;km</dd><span>median recording 12 min, 0.67 km</span></div>
+      <div><dt>Buildings</dt><dd>4</dd><span>3 sites, 2 to 8 floors per walk</span></div>
+      <div><dt>Door crossings</dt><dd>94</dd><span>51 entries, 43 exits</span></div>
+      <div><dt>Floor changes</dt><dd>143</dd><span>stairs and elevators</span></div>
+    </dl>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="wrap">
+    <h2>Overview</h2>
+    <div class="cols3">
+      <article class="card">
+        <h3>Recorded on the target device</h3>
+        <p>A microcontroller unit on a chest strap logs raw inertial, magnetic, pressure and GNSS streams, plus the attitude and step outputs of its own firmware. A method trained on the data runs on the same hardware.</p>
+      </article>
+      <article class="card">
+        <h3>One reference, outdoors to indoors</h3>
+        <p>RTK-GNSS with the antenna on a chest unit outdoors; an RTK and visual-inertial receiver on the same chest mount for walks that enter buildings. The trajectory keeps one geo-referenced frame through the entrance, so an error can be counted from the moment GNSS is lost.</p>
+      </article>
+      <article class="card">
+        <h3>Accuracy that was measured</h3>
+        <p>About one centimetre at RTK fixes, decimetres across bridged RTK gaps, and metres indoors as an upper bound. Each figure comes from a check on the recorded routes, and every sample carries a quality flag.</p>
+      </article>
+    </div>
+    <p class="note">The chest is a scope set by the application: field workers and first responders carry equipment on the torso and keep their hands free. The dataset makes no claim that the chest is a better place for inertial odometry than a hand or a pocket, and nothing here transfers to other placements without new data.</p>
+
+    <h3>One walk</h3>
+    <figure class="example">
+      <div class="expanels">
+        <div class="viz" id="ex-top" role="img" aria-label="Top view of the reference trajectory of one walk: outdoors, into a building and out again"></div>
+        <div class="viz" id="ex-height" role="img" aria-label="Height of the reference over time for the same walk, with five floor changes inside the building"></div>
+      </div>
+      <figcaption><span class="legend"><i class="sw s1"></i>Outdoors</span><span class="legend"><i class="sw s2"></i>Inside the building</span><span class="muted" id="ex-cap">One indoor and mixed walk: from open sky through an entrance, over five floor changes by stairs and elevator, and out again. Left: top view. Right: height of the reference relative to the start. Move over the height curve to follow the wearer.</span></figcaption>
+    </figure>
+
+    <h3>Intended uses</h3>
+    <ul class="facts cols">
+      <li>Training and testing <b>learned inertial odometry</b> and step-based dead reckoning on a chest-worn unit.</li>
+      <li>Studying the <b>outdoor-to-indoor handover</b>: when to stop trusting GNSS, and how fast the error grows after the door.</li>
+      <li>Separating <b>heading error from distance error</b> with a continuous reference heading.</li>
+      <li><b>Floor detection</b> with a barometer over stairs and elevators, and map-aided filtering in multi-floor buildings, as in <a href="#system">ChestNav</a>.</li>
+      <li>Testing methods under <b>the limits of real hardware</b>: gyroscope saturation, time-stamp jitter, a disturbed magnetometer.</li>
+      <li><b>Not suited</b> for phone-in-hand or pocket use, for running, or for a comparison between wearers.</li>
+    </ul>
+
+    <h3>Among public inertial datasets</h3>
+    <div class="tablewrap">
+    <table class="compare">
+      <caption>As described in the papers of each dataset. “Through entrances” means that the reference trajectory continues from outdoors into a building.</caption>
+      <thead><tr><th>Dataset</th><th>Carrier and placement</th><th>Reference</th><th>Reference frame</th><th>Through entrances</th><th class="num">Size</th></tr></thead>
+      <tbody>
+        <tr><td>RIDI</td><td>phone, four placements</td><td>Tango visual-inertial odometry</td><td>local</td><td>no</td><td class="num">1.7 to 2.5&nbsp;h</td></tr>
+        <tr><td>OxIOD</td><td>phone, hand, pocket, bag</td><td>motion capture</td><td>local</td><td>no</td><td class="num">14.7&nbsp;h</td></tr>
+        <tr><td>RoNIN</td><td>phone, free</td><td>visual-inertial odometry of a second phone</td><td>local</td><td>no</td><td class="num">42.7&nbsp;h</td></tr>
+        <tr><td>TLIO</td><td>headset</td><td>visual-inertial odometry of the headset</td><td>local</td><td>no</td><td class="num">60&nbsp;h</td></tr>
+        <tr><td>IDOL</td><td>phone on a hand-held rig</td><td>LiDAR SLAM</td><td>local</td><td>no</td><td class="num">20&nbsp;h</td></tr>
+        <tr><td>NILoc</td><td>phone, free</td><td>visual-inertial SLAM</td><td>floor plan</td><td>no</td><td class="num">53&nbsp;h</td></tr>
+        <tr><td>ADVIO</td><td>hand-held rig</td><td>inertial navigation and manual fixes</td><td>floor plan</td><td>no</td><td class="num">1.1&nbsp;h</td></tr>
+        <tr><td>SIMD</td><td>phone, seven poses</td><td>phone GPS; manual</td><td>WGS84 or none</td><td>no</td><td class="num">190&nbsp;h</td></tr>
+        <tr><td>CTIN</td><td>phone, chest harness</td><td>ARCore of a hand-held phone</td><td>local</td><td>no</td><td class="num">100 sequences</td></tr>
+        <tr><td>MALIN</td><td>sternum, shoulder, foot</td><td>surveyed points</td><td>geo-referenced</td><td>at points</td><td class="num">2.8&nbsp;km</td></tr>
+        <tr><td>xDR Challenge 2025</td><td>phone, chest</td><td>following robot</td><td>local</td><td>no</td><td class="num">15-min tours</td></tr>
+        <tr><td>Mobile-GVIO</td><td>phone on a hand-held rig</td><td>LiDAR odometry</td><td>local</td><td>yes</td><td class="num">0.9&nbsp;h</td></tr>
+        <tr class="total ours"><td>This dataset</td><td>low-cost unit, chest</td><td>RTK outdoors; RTK and visual-inertial indoors</td><td>WGS84</td><td>yes</td><td class="num">36.3&nbsp;h</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="device" class="alt">
+  <div class="wrap">
+    <h2>Device and recorded streams</h2>
+    <div class="split">
+      <div>
+        <p>The unit is a KTag: a tag built around an ESP32-S3 microcontroller and worn on the chest. All 14 units carry the same inertial, magnetic and pressure sensors. Its GNSS receiver is a u-blox NEO-F10N. The units that record the outdoor reference carry a u-blox ZED-F9P RTK module in its place; they only collect data, and <a href="#system">ChestNav</a> runs on units with the NEO-F10N.</p>
+        <div class="tablewrap">
+        <table>
+          <thead><tr><th>Stream</th><th>Source</th><th>Rate</th></tr></thead>
+          <tbody>
+            <tr><td>Acceleration, angular rate</td><td>Bosch BHI360</td><td>100&nbsp;Hz <span class="muted">(200&nbsp;Hz in 18 recordings)</span></td></tr>
+            <tr><td>Magnetic field</td><td>Bosch BMM350</td><td>30 to 50&nbsp;Hz</td></tr>
+            <tr><td>Pressure</td><td>Bosch BMP581</td><td>12.5&nbsp;Hz</td></tr>
+            <tr><td>Consumer GNSS</td><td>u-blox NEO-F10N of the unit; for units with the RTK module, a phone carried by the wearer</td><td>1&nbsp;Hz</td></tr>
+            <tr><td>Attitude and steps</td><td>firmware of the unit</td><td>100&nbsp;Hz, per step</td></tr>
+          </tbody>
+          <tbody class="group">
+            <tr><th colspan="3" scope="colgroup">Reference devices (ground truth only)</th></tr>
+            <tr><td>Outdoor reference</td><td>u-blox ZED-F9P (RTK), antenna on a chest unit</td><td>1&nbsp;Hz</td></tr>
+            <tr><td>Indoor reference</td><td>Fixposition Vision-RTK&nbsp;2, on the same chest mount as the unit</td><td>logged by the unit</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <ul class="facts">
+          <li>Consumer GNSS is recorded separately and is never part of the ground truth. 133 of the 147 recordings have it: 99 from a phone and 34 from the unit.</li>
+          <li>The indoor reference is logged by the chest unit over a serial link, so both share one clock.</li>
+          <li>Gyroscope range ±125&nbsp;°/s. See <a href="#issues">known issues</a>.</li>
+        </ul>
+      </div>
+      <figure class="photos">
+        <img src="assets/img/rig_worn_crop.jpg" width="400" height="332" loading="lazy" alt="The reference receiver with its two GNSS antennas on a bar, worn on a chest harness over a jacket, with the unit clipped above it">
+        <img src="assets/img/rig_table.jpg" width="640" height="480" loading="lazy" alt="Front view of the chest mount on a table: the Vision-RTK 2 receiver in the middle, a GNSS antenna at each end of the bar, and the unit with a QR label in a holder above the receiver">
+        <figcaption class="muted">The chest mount of the walks that enter buildings: the Vision-RTK&nbsp;2 reference with a GNSS antenna at each end of its bar, and the unit clipped in a holder above it. Top: as worn. Bottom: front view.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="gt">
+  <div class="wrap">
+    <h2>Ground truth and its measured accuracy</h2>
+    <div class="split">
+      <div>
+        <h3>How it is built</h3>
+        <p><strong>Outdoors</strong> the reference is built from fixed RTK epochs alone. Every sample carries a flag for the gap it lies in:</p>
+        <ul class="flags">
+          <li><b>F</b> within 2.5&nbsp;s of a fix: spline through the fixes</li>
+          <li><b>S</b> gap of 2.5 to 5&nbsp;s: interpolation with the RTK velocities</li>
+          <li><b>E</b> gap of 5 to 30&nbsp;s: smoothed filter that uses the steps of the unit. Marked, and not used for scoring</li>
+          <li><b>X</b> longer gaps: not bridged</li>
+        </ul>
+        <p><strong>Indoors</strong> the reference is the position of the receiver on the chest mount. It has an RTK fix under open sky and continues on visual-inertial odometry inside, in the same frame. Valid labels cover 90.2% of the outdoor and 99.4% of the indoor reference time.</p>
+        <p>Outside the flagged E samples the ground truth does not use the chest IMU, so it can score methods that do.</p>
+      </div>
+      <div>
+        <h3>Three levels of accuracy</h3>
+        <ol class="levels">
+          <li><span class="lv">≈ 1 cm</span><div><b>At RTK fixes.</b> Scatter while standing still, and height agreement when a route passes the same spot again.</div></li>
+          <li><span class="lv">dm</span><div><b>In bridged gaps.</b> RTK is masked where it was continuous and the bridged trajectory compared with the masked fixes.</div></li>
+          <li><span class="lv">m</span><div><b>Indoors, as an upper bound.</b> Checked against mapped stairs and elevators and against points marked on a floor plan, in one building.</div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="tablewrap">
+    <table class="acc">
+      <caption>Measured accuracy of the ground truth. All quantities are measured on recorded routes.</caption>
+      <thead><tr><th>Quantity</th><th>Measured by</th><th>Sample</th><th class="num">Result</th></tr></thead>
+      <tbody class="group">
+        <tr><th colspan="4" scope="colgroup">Outdoor reference (RTK)</th></tr>
+        <tr><td>Static noise, horizontal / vertical</td><td>scatter while standing still</td><td>22 periods, 15 recordings</td><td class="num">0.9 / 0.9&nbsp;cm</td></tr>
+        <tr><td>Height repeatability</td><td>revisits closer than 0.5&nbsp;m</td><td>614 pairs, 33 recordings</td><td class="num">3.6&nbsp;cm median</td></tr>
+        <tr><td>Bridged gap of 10 / 30 / 60&nbsp;s</td><td>masked RTK, smoothed filter</td><td>42 recordings</td><td class="num">13 / 28 / 53&nbsp;cm<br><span class="muted">90th percentile 0.41 / 0.90 / 1.5&nbsp;m</span></td></tr>
+        <tr><td class="sub">same gaps, linear interpolation</td><td></td><td></td><td class="num">0.28 / 1.6 / 4.7&nbsp;m</td></tr>
+      </tbody>
+      <tbody class="group">
+        <tr><th colspan="4" scope="colgroup">Time</th></tr>
+        <tr><td>Offset of the indoor reference to the IMU</td><td>cross-correlation, 95% bound</td><td>18 recordings</td><td class="num">21&nbsp;ms median, 54&nbsp;ms max</td></tr>
+        <tr><td>Delay of the GNSS time stamps of the unit</td><td>GPS time of the reference</td><td>20 recordings</td><td class="num">155&nbsp;ms <span class="muted">(s.d. 6.7&nbsp;ms)</span></td></tr>
+      </tbody>
+      <tbody class="group">
+        <tr><th colspan="4" scope="colgroup">Indoor reference (RTK and visual-inertial), upper bounds from two runs in one building, preliminary</th></tr>
+        <tr><td>Passage of stairs and elevators</td><td>distance to the mapped shaft</td><td>109 floor changes, 23 recordings</td><td class="num">0.8&nbsp;m median<br><span class="muted">90th percentile 2.5&nbsp;m</span></td></tr>
+        <tr><td>Points marked on the floor plan</td><td>mean error, one rigid alignment per run</td><td>51 and 55 points, 2 runs</td><td class="num">1.05 and 0.80&nbsp;m</td></tr>
+        <tr><td>Height against the nominal floor level</td><td>points on the other floors, median</td><td>42 and 46 points</td><td class="num">0.60 and 0.11&nbsp;m</td></tr>
+        <tr><td>Reference without GNSS against RTK</td><td>antennas disabled, outdoors (worst case)</td><td>1 run</td><td class="num">1.8 / 3.5 / 6.6&nbsp;m<br><span class="muted">after 100 / 200 / 300&nbsp;m</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">The floor-plan points were marked by hand (the error of a point counts beyond a marking tolerance of 0.2&nbsp;m), so the indoor figures include the error of the plan. In the dataset the indoor reference always has an RTK fix before an entry; read the indoor ground truth as accurate to about 1 to 2&nbsp;m and degrading with the distance since the last fix.</p>
+
+    <h3>Against a phone tracker</h3>
+    <p>Most pedestrian inertial datasets take their ground truth from a visual-inertial tracker. In the two indoor runs a phone running ARCore was rigidly attached to the reference, and both were compared at the marked points. All figures are preliminary.</p>
+    <div class="tablewrap">
+    <table class="narrow">
+      <caption>Mean error at points marked on the floor plan, two runs of 15&nbsp;min over five and six floors.</caption>
+      <thead><tr><th>Alignment to the plan</th><th class="num">Reference</th><th class="num">ARCore</th></tr></thead>
+      <tbody>
+        <tr><td>Separately on every stair-free segment</td><td class="num">0.84 and 0.66&nbsp;m</td><td class="num">1.19 and 0.76&nbsp;m</td></tr>
+        <tr><td>Once per run</td><td class="num">1.05 and 0.80&nbsp;m</td><td class="num">29.5 and 30.7&nbsp;m</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="facts">
+      <li><b>Within a segment without stairs the two are equivalent:</b> point by point the difference is not significant.</li>
+      <li><b>Over a whole run they differ:</b> the phone tracker loses its heading in the stairwells, while the reference keeps one frame through doors, stairwells and floors.</li>
+      <li><b>Without GNSS the reference is no better:</b> outdoors with its antennas disabled it is 1.8, 3.5 and 6.6&nbsp;m off after 100, 200 and 300&nbsp;m, against 1.8, 1.2 and 3.3&nbsp;m for ARCore. What makes it a ground truth here is the RTK fix before every entry, the single frame, and a measured error.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contents" class="alt">
+  <div class="wrap">
+    <h2>Contents</h2>
+    <div class="split">
+      <div>
+        <div class="tablewrap">
+        <table>
+          <caption>Hours and distance are summed over the recordings.</caption>
+          <thead><tr><th></th><th class="num">Recordings</th><th class="num">Hours</th><th class="num">km</th></tr></thead>
+          <tbody>
+            <tr><td><i class="sw s1"></i>Outdoor</td><td class="num">116</td><td class="num">26.5</td><td class="num">92.9</td></tr>
+            <tr><td><i class="sw s2"></i>Indoor and mixed</td><td class="num">31</td><td class="num">9.8</td><td class="num">34.3</td></tr>
+            <tr class="total"><td>All</td><td class="num">147</td><td class="num">36.3</td><td class="num">127.2</td></tr>
+            <tr><td class="sub">Test (cross-validation)</td><td class="num">69</td><td class="num">15.9</td><td class="num">57.1</td></tr>
+            <tr><td class="sub">Test, not scored <sup>b</sup></td><td class="num">7</td><td class="num">1.9</td><td class="num">3.4</td></tr>
+            <tr><td class="sub">Training only</td><td class="num">71</td><td class="num">18.5</td><td class="num">66.7</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note"><sup>b</sup> Further units of test walks whose heading drifted by more than 7&deg;/min: predicted but not scored.</p>
+        <ul class="facts">
+          <li><b>Indoor and mixed recordings</b> start under open sky, enter a building and leave again, with one to five entries per walk.</li>
+          <li><b>Irregular motion</b>, labelled: backward walking (7 recordings), sidestepping (6), unit rotated by 90° (3) or 180° (2) in its holder.</li>
+          <li><b>Several units on one walk:</b> 18 walks were recorded by two or three units at once (42 recordings).</li>
+          <li><b>Pace:</b> the wearer moves 94% of the time, at a median 1.17&nbsp;m/s. No running.</li>
+          <li><b>Splits:</b> five folds over collection days and multi-unit walks, so a route walked on one day is never in training and test at once. Wearers were not recorded per recording, so there is no split by person.</li>
+        </ul>
+      </div>
+      <figure>
+        <div class="viz" id="hist" role="img" aria-label="Histogram of recording durations, outdoor and indoor"></div>
+        <figcaption><span class="legend"><i class="sw s1"></i>Outdoor</span><span class="legend"><i class="sw s2"></i>Indoor and mixed</span><span class="muted">Duration of the 147 recordings, in 5-minute bins.</span></figcaption>
+      </figure>
+    </div>
+
+    <h3 id="walks">The walks</h3>
+    <div class="filters" role="group" aria-label="Filter the walks">
+      <label>Environment
+        <select id="f-env"><option value="">All</option><option value="outdoor">Outdoor</option><option value="indoor/mixed">Indoor and mixed</option></select>
+      </label>
+      <label>Split
+        <select id="f-split"><option value="">All</option><option value="test">Test</option><option value="train">Training only</option></select>
+      </label>
+      <label>Motion
+        <select id="f-motion"><option value="">All</option><option value="normal">Normal walking</option><option value="other">Irregular or rotated</option></select>
+      </label>
+      <span class="count" id="f-count" aria-live="polite"></span>
+    </div>
+    <div class="tablewrap tall">
+      <table id="walktable">
+        <thead><tr>
+          <th><button data-k="id">Walk</button></th><th><button data-k="month">Month</button></th><th><button data-k="env">Environment</button></th>
+          <th><button data-k="motion">Motion</button></th><th><button data-k="split">Split</button></th>
+          <th class="num"><button data-k="units">Units</button></th><th class="num"><button data-k="min">Minutes</button></th>
+          <th class="num"><button data-k="km">km</button></th><th class="num"><button data-k="speed">m/s</button></th>
+          <th><button data-k="site">Building</button></th><th class="num"><button data-k="entries">Entries</button></th><th class="num"><button data-k="floor_changes">Floor changes</button></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">Walk identifiers on this page are provisional; file names are fixed with version 1.0. Speed is the median while moving.</p>
+  </div>
+</section>
+
+<section id="benchmark">
+  <div class="wrap">
+    <h2>Benchmark</h2>
+    <p>Five-fold cross-validation over all 69 test recordings, every kind of motion together: 63 with normal walking, 4 with backward walking and 2 with sidestepping. Errors are computed in the geo-referenced frame, without aligning the estimate to the ground truth.</p>
+    <div class="tablewrap">
+    <table class="bench">
+      <thead>
+        <tr><th rowspan="2">Velocity source</th><th rowspan="2" class="num">Parameters</th><th rowspan="2" class="num">Velocity RMSE<br><span class="muted">outdoor / indoor, m/s</span></th><th rowspan="2" class="num">Drift after 5 min<br><span class="muted">GT heading, m</span></th><th colspan="2" class="num">ATE / RTE, m</th></tr>
+        <tr><th class="num">heading of the unit</th><th class="num">GT heading</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>SR16, int8 <span class="tag">runs on the unit</span></td><td class="num">67 k</td><td class="num">0.073 / 0.089</td><td class="num">3.5</td><td class="num">30.4 / 11.3</td><td class="num">4.84 / 1.60</td></tr>
+        <tr><td>TCN40, int8</td><td class="num">51 k</td><td class="num">0.072 / 0.087</td><td class="num">3.1</td><td class="num">30.5 / 11.3</td><td class="num">4.76 / 1.55</td></tr>
+        <tr><td>RoNIN ResNet-18, retrained</td><td class="num">4.6 M</td><td class="num">0.070 / 0.083</td><td class="num">4.2</td><td class="num">30.2 / 11.2</td><td class="num">4.79 / 1.55</td></tr>
+        <tr><td>RoNIN LSTM, retrained</td><td class="num">217 k</td><td class="num">0.106 / 0.113</td><td class="num">3.7</td><td class="num">31.0 / 11.4</td><td class="num">4.45 / 1.54</td></tr>
+        <tr><td>RoNIN TCN, retrained</td><td class="num">540 k</td><td class="num">0.088 / 0.105</td><td class="num">3.5</td><td class="num">30.6 / 11.2</td><td class="num">4.13 / 1.38</td></tr>
+        <tr><td>TLIO-style, retrained</td><td class="num">5.0 M</td><td class="num">0.101 / 0.131</td><td class="num">5.2</td><td class="num">30.9 / 11.3</td><td class="num">6.17 / 1.98</td></tr>
+      </tbody>
+      <tbody class="group">
+        <tr><td>RoNIN ResNet-18, published weights</td><td class="num">4.6 M</td><td class="num">0.237 / 0.218</td><td class="num">13.1</td><td class="num">34.2 / 12.9</td><td class="num">13.3 / 5.06</td></tr>
+        <tr><td>Step-based dead reckoning of the unit</td><td class="num">n/a</td><td class="num">0.142 / 0.190</td><td class="num">6.7</td><td class="num">38.9 / 14.2 <sup>a</sup></td><td class="num">17.2 / 5.99</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note"><sup>a</sup> On 66 recordings: the unit counted too few steps in two normal and one sidestepping recording. Drift is the median over the 49 recordings in which every source reaches the 5-minute mark. ATE and RTE follow the definition of the RoNIN code (RTE over 60&nbsp;s), as the mean over recordings; RMSE is the median over recordings.</p>
+    <div class="cols3">
+      <article class="card"><h3>Heading limits the accuracy</h3><p>With the heading of the unit the trajectory error is about 30&nbsp;m for every trained network; with the ground-truth heading it is 4 to 6&nbsp;m. A continuous reference heading is what separates the two error sources.</p></article>
+      <article class="card"><h3>Published weights do not transfer</h3><p>A network trained on phone data has a velocity RMSE of 0.237&nbsp;m/s outdoors, against 0.070&nbsp;m/s after retraining on this data. Data from the unit itself are needed.</p></article>
+      <article class="card"><h3>A small network is close</h3><p>A 67 k-parameter network is within 0.005&nbsp;m/s of a ResNet-18 with 69 times more parameters, and fits a microcontroller.</p></article>
+    </div>
+
+    <p class="note">On the backward and sidestepping walks alone, the step-based dead reckoning is 253 and 76&nbsp;m off after five minutes with the ground-truth heading, and the retrained networks 5 to 15&nbsp;m (SR16: 12 and 9&nbsp;m), against 3 to 5&nbsp;m in normal walking. Recordings with a rotated unit are training-only and not part of the table.</p>
+  </div>
+</section>
+
+<section id="system" class="alt">
+  <div class="wrap">
+    <h2>ChestNav: navigation on the chest unit</h2>
+    <p>ChestNav is a navigation system built on the dataset. It tracks the wearer from outdoors into a building and over its floors. Three requirements shaped it: real time on the microcontroller of the wearable, no infrastructure in the building, and a building entry that needs no action of the wearer. Its inputs are the streams of the unit and a map.</p>
+    <ol class="chain">
+      <li><b>Velocity</b><span>The IMU is rotated into a gravity-aligned frame. A causal streaming 1-D ResNet with 67&nbsp;k parameters, quantised to int8, gives a forward and a lateral velocity every 0.2&nbsp;s. Steps are not used: they fail in backward walking and sidestepping.</span></li>
+      <li><b>Outdoors</b><span>A Kalman filter estimates the slowly drifting offset between the yaw of the unit and the course of consumer GNSS; a second one tracks the position.</span></li>
+      <li><b>Building entry</b><span>When no good fix has arrived for 20&nbsp;s and the track has passed within 15&nbsp;m of a mapped entrance, it is anchored there. That gives the start position, the building and the floor.</span></li>
+      <li><b>Indoors</b><span>A filter with 500 particles propagates with the network velocity and is constrained to the walkable area of the floor. Each particle also carries a heading offset, a heading drift and a speed scale. The barometer selects the floor.</span></li>
+      <li><b>Map</b><span>Walkable grid per floor and entrances from an indoor map tool, registered to the reference.</span></li>
+    </ol>
+
+    <dl class="tiles four" aria-label="Cost on the unit">
+      <div><dt>Network step</dt><dd>7.6&nbsp;ms</dd><span>ESP32-S3, 160&nbsp;MHz</span></div>
+      <div><dt>Particle-filter step</dt><dd>5.0&nbsp;ms</dd><span>500 particles</span></div>
+      <div><dt>One output</dt><dd>≈ 22&nbsp;ms</dd><span>of a 200&nbsp;ms cycle</span></div>
+      <div><dt>Model</dt><dd>72&nbsp;kB</dd><span>int8</span></div>
+    </dl>
+
+    <h3>After a building entry</h3>
+    <p>Because the reference is continuous through the door, the error can be counted from the last good GNSS fix. The entries are replayed offline on the recordings, in the configuration of the unit.</p>
+    <div class="tablewrap">
+    <table class="narrow">
+      <caption>16 building entries in 10 test recordings and two buildings. Position error.</caption>
+      <thead><tr><th></th><th class="num">after 1 min</th><th class="num">after 2 min</th><th class="num">after 5 min</th></tr></thead>
+      <tbody>
+        <tr><td>Dead reckoning, median</td><td class="num">3.9&nbsp;m</td><td class="num">5.4&nbsp;m</td><td class="num">12.8&nbsp;m</td></tr>
+        <tr><td>Entrance snap and map filter, median</td><td class="num">2.2&nbsp;m</td><td class="num">2.5&nbsp;m</td><td class="num">5.8&nbsp;m</td></tr>
+        <tr><td class="sub">90th percentile</td><td class="num">5.0&nbsp;m</td><td class="num">8.6&nbsp;m</td><td class="num">14.1&nbsp;m</td></tr>
+        <tr><td class="sub">better than dead reckoning, of 16</td><td class="num">13</td><td class="num">12</td><td class="num">12</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="facts">
+      <li><b>The map about halves the error after an entry,</b> but it does not repair a heading that drifts fast: in the four entries with the largest heading drift the filter is better than dead reckoning in one at two minutes.</li>
+      <li><b>At the door</b> the last good GNSS fix is a median 10.1&nbsp;m from the wearer, the start of the filter after the snap is 2.2&nbsp;m off, and the floor of the snapped entrance is the true one in all 16.</li>
+      <li><b>The heading carried inside matters:</b> on 13 indoor and mixed recordings the GNSS-calibrated heading filter lowers the median error five minutes after a GNSS loss from 17.7 to 8.0&nbsp;m against a constant offset (better in 11 of 13).</li>
+      <li><b>A small sample:</b> seven of the 16 entries come from two recordings, and after a correction for the three time marks only the first difference is significant at 0.01.</li>
+    </ul>
+    <p class="note">The system is scored on these recordings and on a few live walks in one building. Its numbers are not compared with those of other systems, whose routes, references and error definitions differ.</p>
+  </div>
+</section>
+
+<section id="issues">
+  <div class="wrap">
+    <h2>Limitations and known issues</h2>
+    <ul class="issues">
+      <li><b>One placement, one device family.</b> Chest only. Nothing transfers to other placements without new data.</li>
+      <li><b>Wearers.</b> Who wore the unit was not recorded per recording, so there is no split by person. Two units recorded 82 of the 116 outdoor recordings.</li>
+      <li><b>Indoor ground truth.</b> Metre level, checked in one building against points marked by hand; its scale differs from the floor plans by 3 to 5%.</li>
+      <li><b>Outdoor gaps.</b> Valid labels cover 90.2% of the outdoor time. Flag-E samples depend on the steps of the unit and are not scored.</li>
+      <li><b>Gyroscope range.</b> ±125&nbsp;°/s. Fast body turns saturate it, about 15 times per hour of normal walking; the saturation level differs between units.</li>
+      <li><b>IMU time stamps.</b> Stamped when the host reads the sensor buffer: up to 2.9% of the sample intervals are stretched to 12 to 15&nbsp;ms and compressed in the next batch. No sample is lost.</li>
+      <li><b>Magnetometer.</b> On the two units that recorded most outdoor data the magnetic heading is off by 44 to 54° after a per-recording hard-iron calibration.</li>
+      <li><b>GNSS time stamps.</b> Their delay (155&nbsp;ms) was measured on one type of unit and is assumed for the other.</li>
+      <li><b>Local coordinates.</b> The east and north coordinates of the outdoor labels used for the figures on this page were converted with a spherical approximation: 0.32% too long northwards and 0.12% too short eastwards. The release gives geodetic coordinates.</li>
+      <li><b>Motion.</b> No running in the recordings.</li>
+      <li><b>Consumer GNSS.</b> 14 of the 147 recordings have none.</li>
+      <li><b>System evaluation.</b> Sixteen entries into two buildings, replayed offline, and a few live walks in one building.</li>
+    </ul>
+
+    <h3>Frequent questions</h3>
+    <div class="faq">
+      <details><summary>Does the ground truth use the IMU of the unit?</summary><p>No, with one marked exception: outdoor samples with flag E (RTK gaps of 5 to 30&nbsp;s) are bridged with the steps of the unit. They are flagged and left out of all scores on this page.</p></details>
+      <details><summary>Are walks recorded by several units counted more than once?</summary><p>Yes. Hours and distance are summed over the 147 recordings, and on 18 walks two or three units recorded the same route at the same time (42 recordings). The recorded distance is therefore not the distance walked.</p></details>
+      <details><summary>Is the consumer GNSS part of the ground truth?</summary><p>No. It is a recorded stream like the IMU, kept so that methods can decide when to stop trusting it near a building. 133 of the 147 recordings have it.</p></details>
+      <details><summary>How accurate is the indoor ground truth?</summary><p>Metres, and it degrades with the distance walked since the last RTK fix. The checks behind that statement were done in one building, so treat it as an upper bound and not as a specification.</p></details>
+      <details><summary>How is the indoor reference carried?</summary><p>On the chest, on the same mount as the unit: the unit is clipped in a holder above the reference receiver. The labels use the position, velocity and course of the reference, not its attitude.</p></details>
+      <details><summary>Can I train a model for a phone in the hand?</summary><p>Not from this dataset. Every recording comes from a unit on the chest.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="alt">
+  <div class="wrap">
+    <h2>Download</h2>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Version</th><th>Content</th><th>Status</th><th>Link</th></tr></thead>
+      <tbody>
+        <tr><td><b>1.0</b></td><td>The dataset described on this page: 147 recordings, raw streams, ground truth with quality flags, building maps, roles and folds.</td><td>In preparation, released with the paper</td><td class="muted">to be announced</td></tr>
+        <tr><td>0.1 (July 2026)</td><td>Early outdoor release: 113 sessions as HDF5 with JSON metadata, local east-north-up frame per session. Its ground truth fused RTK with step-based dead reckoning; version 1.0 replaces it with a reference that does not use the IMU.</td><td>Available, superseded</td><td><a href="https://drive.google.com/drive/folders/1Awp0DR8nec4EEV6K0EZ6NuNFcNc8CS4G?usp=drive_link" rel="noopener">Google Drive folder</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Recording format</h3>
+    <p>A recording is one CSV file written by the unit. Each row has a <code>type</code> and a time stamp <code>time(ms)</code> (UTC milliseconds); only the columns of that type are filled.</p>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Row type</th><th>Rate</th><th>Columns</th></tr></thead>
+      <tbody>
+        <tr><td><code>pdr</code></td><td>100&nbsp;Hz</td><td><code>ax ay az (G)</code>, <code>gx gy gz (rps)</code>, <code>mx my mz (uT)</code>, firmware attitude <code>yaw pitch roll (rad)</code>, <code>stride (m)</code>, gyroscope bias <code>gBiasx gBiasy gBiasz (rps)</code></td></tr>
+        <tr><td><code>pressure</code></td><td>12.5&nbsp;Hz</td><td><code>pressure (hPa)</code>, <code>temperature (C)</code></td></tr>
+        <tr><td><code>gnss</code></td><td>1&nbsp;Hz</td><td><code>lat long (deg)</code>, <code>alt (m)</code>, <code>vel_north vel_east vel_down (m/s)</code>, <code>pdop</code>, <code>hor_acc ver_acc (m)</code>, <code>sat_used</code>, and on RTK units <code>rtk_status</code> (0 no fix, 1 float, 2 fixed)</td></tr>
+        <tr><td><code>vrtk2</code></td><td>indoor and mixed walks</td><td>reference position <code>pos_x pos_y pos_z (m, ECEF)</code>, <code>lat long alt</code>, orientation quaternion, <code>fusion_status</code>, <code>gnss1_fix gnss2_fix</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="facts">
+      <li>Acceleration is in units of g (about 1.0 at rest), angular rate in rad/s.</li>
+      <li>Version 1.0 adds, per recording, the ground-truth trajectory with its per-sample flag, the synchronisation parameters, and one table with unit, day, walk, motion, mount and role of every recording.</li>
+    </ul>
+    <div class="cols3">
+      <article class="card"><h3>Licence</h3><p>To be stated with version 1.0. Until then, please ask before redistributing the data.</p></article>
+      <article class="card"><h3>Code</h3><p>Reading and scoring scripts, the five folds and the baselines are released with version 1.0.</p></article>
+      <article class="card"><h3>Privacy</h3><p>The recordings hold sensor streams only: no images, no audio, no names. The reference trajectories are geo-referenced, so the data show where each walk took place.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="wrap">
+    <h2>Cite and contact</h2>
+    <p>The paper that describes the dataset is in preparation. Until it is published, please cite this page:</p>
+    <div class="cite">
+      <button class="copy" data-target="bib">Copy</button>
+<pre id="bib">@misc{chestmount_rtk_dataset,
+  title        = {Chest-Mount {RTK} Pedestrian Navigation Dataset},
+  howpublished = {\url{https://github.com/chestmountdataset/chestmountdataset.github.io}},
+  year         = {2026},
+  note         = {Version 1.0 in preparation}
+}</pre>
+    </div>
+    <p>Questions, problems with the data, and corrections: please open an <a href="https://github.com/chestmountdataset/chestmountdataset.github.io/issues" rel="noopener">issue on GitHub</a>.</p>
+    <h3>Related publications</h3>
+    <ul class="facts">
+      <li><b>The unit and a cloud-based system on it:</b> “A Device–Cloud Split Fusion Architecture for Seamless Indoor–Outdoor Wearable Pedestrian Positioning Over Bandwidth-Constrained Links”, IEEE Transactions on Instrumentation and Measurement, 2026. <a href="https://doi.org/10.1109/TIM.2026.3761234" rel="noopener">doi:10.1109/TIM.2026.3761234</a></li>
+      <li><b>The step-based dead reckoning of the firmware:</b> “Real-time Pedestrian Dead Reckoning For IoT Based Platform-Independent Positioning System”, IEEE SMC 2024. <a href="https://doi.org/10.1109/SMC54092.2024.10831327" rel="noopener">doi:10.1109/SMC54092.2024.10831327</a></li>
+      <li><b>An edge-device system with the same tag:</b> “Edge-Centric Indoor-Outdoor Positioning Using LoRa Communication For Emergency Response”, IPIN 2026. <a href="https://doi.org/10.1109/IPIN72673.2026.11772545" rel="noopener">doi:10.1109/IPIN72673.2026.11772545</a></li>
+      <li><b>The indoor map tool:</b> “A Framework for Indoor Map Layout Construction in Collaborative Positioning: Optimized Analysis of Reachability and Vertical Transitions”, IEEE SMC 2025. <a href="https://doi.org/10.1109/SMC58881.2025.11343596" rel="noopener">doi:10.1109/SMC58881.2025.11343596</a></li>
+    </ul>
+    <h3>Changelog</h3>
+    <ul class="log">
+      <li><time datetime="2026-12-23">23 Dec 2026</time> Photos of the chest mount, receiver models, comparison of the reference with a phone tracker, and a section on ChestNav. Page moved to chestmountdataset.github.io.</li>
+      <li><time datetime="2026-12">Dec 2026</time> Page rewritten for version 1.0 (in preparation): indoor and mixed walks, measured ground-truth accuracy, benchmark.</li>
+      <li><time datetime="2026-07">Jul 2026</time> Version 0.1: 113 outdoor sessions.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Chest-Mount RTK Pedestrian Navigation Dataset. Page source on <a href="https://github.com/chestmountdataset/chestmountdataset.github.io" rel="noopener">GitHub</a>.</p>
+  </div>
+</footer>
+
+<div id="tip" class="tip" role="status" hidden></div>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
